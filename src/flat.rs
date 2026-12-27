@@ -29,12 +29,12 @@ impl PartialOrd for Hit {
 /// Compares the query with every vector. Slow but exact, the baseline for
 /// anything approximate.
 pub struct FlatIndex {
-    dim: usize,
-    metric: Metric,
-    ids: Vec<u64>,
+    pub(crate) dim: usize,
+    pub(crate) metric: Metric,
+    pub(crate) ids: Vec<u64>,
     // All vectors back to back, row i belongs to ids[i].
-    data: Vec<f32>,
-    rows: HashMap<u64, usize>,
+    pub(crate) data: Vec<f32>,
+    pub(crate) rows: HashMap<u64, usize>,
 }
 
 impl FlatIndex {

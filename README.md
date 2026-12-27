@@ -12,9 +12,14 @@ measured against.
     index.insert(2, &[0.0, 1.0, 0.0]);
     let hits = index.search(&[0.9, 0.1, 0.0], 1);
 
+An index can be written to a file and read back. The file has a checksum, so a
+damaged one gives an error instead of wrong results.
+
+    index.save("vectors.idx")?;
+    let index = FlatIndex::load("vectors.idx")?;
+
 Still to do:
 
-- saving to disk
 - HNSW
 - filtering by metadata
 

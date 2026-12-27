@@ -1,3 +1,4 @@
+mod disk;
 pub mod flat;
 pub mod metric;
 
